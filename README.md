@@ -22,6 +22,7 @@ Task01 (BraTS, 484 patients). Three methods are compared on the same 97 test pat
 | `code/eval_unet.py` | Evaluates a trained U-Net on the test slices |
 | `code/eval_nnunet.py` | Scores nnU-Net predictions on the same test slices |
 | `code/medsam_eval.py` | MedSAM inference with box prompts (one box, one box per part, noisy boxes, whole-brain box) |
+| `code/stats.py` | Paired statistics between methods: per-patient Dice, bootstrap 95% CI, Wilcoxon signed-rank test |
 | `code/compare_volume.py` | Volume-level checks: 3D Dice, false positives on tumor-free slices, small tumors |
 | `code/check_pipeline.py` | Sanity checks of data, labels and augmentation |
 | `code/nnunet/` | Dataset conversion and SLURM scripts for nnU-Net on the Yale Bouchet cluster; custom trainers that save a checkpoint every 10 epochs |
@@ -34,5 +35,6 @@ Task01 (BraTS, 484 patients). Three methods are compared on the same 97 test pat
 4. nnU-Net: see the scripts in `code/nnunet/` (SLURM).
 5. MedSAM: `pip install segment-anything`, put the official checkpoint at `models/medsam_vit_b.pth`, then `python code/medsam_eval.py --input flair --boxes per_component`
 6. Volume-level comparison: `python code/compare_volume.py`
+7. Statistics reported in the paper: `python code/stats.py`
 
 Data, trained models and results are not included because of their size.
